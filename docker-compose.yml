@@ -1,0 +1,19 @@
+services:
+  dreamgaussian:
+    build: .
+    container_name: dreamgaussian_env
+    # Isso garante que o Docker repasse sua RTX 3060 para dentro do container
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, compute, utility, graphics]
+    # Mapeia pastas da sua máquina para o container não perder os modelos 3D gerados
+    volumes:
+      - ./data:/workspace/data
+      - ./logs:/workspace/logs
+    # Mantém o terminal interativo
+    tty: true
+    stdin_open: true

@@ -1,0 +1,32 @@
+# Pesados / resultados
+logs/*
+!logs/.gitkeep
+
+# Inputs locais, se forem muitos/pesados
+data/*
+!data/.gitkeep
+
+# Python/cache
+__pycache__/
+*.pyc
+.cache/
+*.egg-info/
+
+# Modelos/checkpoints
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+
+# Vídeos e modelos 3D pesados
+*.mp4
+*.glb
+*.obj
+*.ply
+*.mtl
+*.zip
+*.tar.gz
+
+# Sistema
+.DS_Store
+Thumbs.db
